@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hamuld Store — Painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/global.css">
+  <link rel="stylesheet" href="/static/layout.css">
+  <link rel="stylesheet" href="/static/components.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="white" fill-opacity=".0"/><path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Hamuld</div>
+      <div class="brand-sub">Gestão de Loja</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Principal</div>
+    <a href="/dashboard" class="nav-item active">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Painel
+    </a>
+    <div class="nav-section">Cadastros</div>
+    <a href="/produtos" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Produtos
+    </a>
+    <a href="/clientes" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clientes
+    </a>
+    <div class="nav-section">Operações</div>
+    <a href="/vendas" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Vendas
+    </a>
+    <a href="/estoque" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      Estoque
+    </a>
+    <div class="nav-section">Consultas</div>
+    <a href="/consultas" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Consultas
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="admin-row">
+      <div class="admin-avatar" id="userAvatar">A</div>
+      <div>
+        <div class="admin-name" id="userNameDisplay">Administrador</div>
+        <div class="admin-role">Admin</div>
+      </div>
+    </div>
+    <button class="btn-logout" id="btnLogout">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sair
+    </button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-title">
+      <h2>Painel</h2>
+      <span>Visão geral do negócio</span>
+    </div>
+  </header>
+
+  <section class="page-content">
+    <!-- Metric cards -->
+    <div class="metrics-grid">
+      <div class="metric-card" id="cardVendas">
+        <span class="metric-label">Total de Vendas</span>
+        <span class="metric-value" id="totalVendas">—</span>
+        <span class="metric-sub" id="totalVendasSub">— transações</span>
+      </div>
+      <div class="metric-card" id="cardProdutos">
+        <span class="metric-label">Produtos Cadastrados</span>
+        <span class="metric-value" id="totalProdutos">—</span>
+        <span class="metric-sub" id="totalClientesSub">— clientes</span>
+      </div>
+      <div class="metric-card" id="cardMaisVendido">
+        <span class="metric-label">Produto Mais Vendido</span>
+        <span class="metric-value" id="maisVendido" style="font-size:1rem;line-height:1.3">—</span>
+        <span class="metric-sub" id="maisVendidoSub">— vendas</span>
+      </div>
+      <div class="metric-card" id="cardEstoque">
+        <span class="metric-label">Sem Estoque</span>
+        <span class="metric-value" id="alertasEstoque">—</span>
+        <span class="metric-sub">produto(s) zerado(s)</span>
+      </div>
+    </div>
+
+    <!-- Gráfico de Vendas -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-header">
+        <h3>Vendas por Mês</h3>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span id="chartToggle" style="font-size:12px;color:#7c7ca8;cursor:pointer;user-select:none">
+            Alternar: <strong id="chartMode">Valor (R$)</strong>
+          </span>
+        </div>
+      </div>
+      <div style="padding:8px 16px 20px;position:relative;height:260px">
+        <canvas id="vendasChart"></canvas>
+        <div id="chartEmpty" style="display:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#555570;font-size:14px">
+          Nenhum dado de venda encontrado.
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <h3>Vendas Recentes</h3>
+          <a href="/vendas" class="card-link">Ver todas →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Cliente</th><th>Produto</th><th>Qtd</th><th>Valor</th><th>Data</th></tr>
+            </thead>
+            <tbody id="recentSalesBody">
+              <tr><td colspan="5" class="empty-row">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Estoque Crítico</h3>
+          <a href="/estoque" class="card-link">Ver estoque →</a>
+        </div>
+        <div id="estoqueCritico">
+          <p class="empty-row">Carregando...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/db_api.js"></script>
+<script src="/static/utils.js"></script>
+<script src="/static/modal.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

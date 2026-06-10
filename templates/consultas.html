@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hamuld Store — Consultas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/global.css">
+  <link rel="stylesheet" href="/static/layout.css">
+  <link rel="stylesheet" href="/static/components.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div><div class="brand-name">Hamuld</div><div class="brand-sub">Gestão de Loja</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Principal</div>
+    <a href="/dashboard" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Painel</a>
+    <div class="nav-section">Cadastros</div>
+    <a href="/produtos" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Produtos</a>
+    <a href="/clientes" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Clientes</a>
+    <div class="nav-section">Operações</div>
+    <a href="/vendas" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Vendas</a>
+    <a href="/estoque" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/></svg>Estoque</a>
+    <div class="nav-section">Consultas</div>
+    <a href="/consultas" class="nav-item active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Consultas</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="admin-row"><div class="admin-avatar" id="userAvatar">A</div><div><div class="admin-name" id="userNameDisplay">Administrador</div><div class="admin-role">Admin</div></div></div>
+    <button class="btn-logout" id="btnLogout"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="topbar-title"><h2>Consultas</h2><span>Busca e histórico</span></div>
+  </header>
+
+  <section class="page-content">
+    <!-- Tab switcher -->
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchTab('produtos', this)">Produtos</button>
+      <button class="tab-btn" onclick="switchTab('clientes', this)">Clientes</button>
+      <button class="tab-btn" onclick="switchTab('historico', this)">Histórico de Vendas</button>
+    </div>
+
+    <!-- Tab: Produtos -->
+    <div id="tab-produtos">
+      <div class="card">
+        <div class="card-header">
+          <h3>Busca de Produtos</h3>
+          
+          <div class="consultas-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchProdutosConsulta" placeholder="Buscar..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="consultaProdutosTable">
+            <thead><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Vendas</th></tr></thead>
+            <tbody id="consultaProdutosBody"><tr><td colspan="5" class="empty-row">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Clientes -->
+    <div id="tab-clientes" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <h3>Busca de Clientes</h3>
+          
+          <div class="consultas-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchClientesConsulta" placeholder="Buscar..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="consultaClientesTable">
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Total de Compras</th></tr></thead>
+            <tbody id="consultaClientesBody"><tr><td colspan="4" class="empty-row">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Histórico -->
+    <div id="tab-historico" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <h3>Histórico de Vendas</h3>
+          <div class="filters-row" style="margin:0">
+            <div class="consultas-search" style="max-width:200px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchHistoricoConsulta" placeholder="Buscar..." />
+            </div>
+
+            <input type="date" id="filterTo"   class="date-input" onchange="filterHistoricoConsulta()" style="max-width:145px"/>
+            <button class="btn btn-ghost btn-sm" onclick="clearHistoricoFilters()">Limpar</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="consultaHistoricoTable">
+            <thead><tr><th>#</th><th>Data</th><th>Cliente</th><th>Produto</th><th>Qtd</th><th>Total</th></tr></thead>
+            <tbody id="consultaHistoricoBody"><tr><td colspan="6" class="empty-row">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/static/db_api.js"></script>
+<script src="/static/utils.js"></script>
+<script src="/static/modal.js"></script>
+<script src="/static/consultas.js"></script>
+</body>
+</html>

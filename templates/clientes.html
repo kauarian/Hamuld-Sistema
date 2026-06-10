@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hamuld Store — Clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/global.css">
+  <link rel="stylesheet" href="/static/layout.css">
+  <link rel="stylesheet" href="/static/components.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M8 10h16M8 16h10M8 22h13" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div><div class="brand-name">Hamuld</div><div class="brand-sub">Gestão de Loja</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Principal</div>
+    <a href="/dashboard" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Painel</a>
+    <div class="nav-section">Cadastros</div>
+    <a href="/produtos" class="nav-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="3" y1="9" x2="21" y2="9"></line>
+        <line x1="9" y1="21" x2="9" y2="9"></line>
+      </svg>
+      Produtos
+    </a>
+    <a href="/clientes" class="nav-item active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes</a>
+    <div class="nav-section">Operações</div>
+    <a href="/vendas" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Vendas</a>
+    <a href="/estoque" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/></svg>Estoque</a>
+    <div class="nav-section">Consultas</div>
+    <a href="/consultas" class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Consultas</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="admin-row"><div class="admin-avatar" id="userAvatar">A</div><div><div class="admin-name" id="userNameDisplay">Administrador</div><div class="admin-role">Admin</div></div></div>
+    <button class="btn-logout" id="btnLogout"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</button>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="topbar-title"><h2>Clientes</h2><span>Cadastro e gestão de clientes</span></div>
+  </header>
+
+  <section class="page-content">
+    <div class="card">
+      <div class="card-header">
+        <h3>Base de Clientes</h3>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchCliente" placeholder="Buscar cliente..." oninput="filterClients()"/>
+          </div>
+          <button class="btn btn-primary" id="btnNovoCliente">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo Cliente
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="clientesTable">
+          <thead>
+            <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Total de Compras</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="clientesBody">
+            <tr><td colspan="5" class="empty-row">Carregando clientes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Cliente -->
+<div class="modal-overlay" id="modalCliente" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalClienteTitle">Novo Cliente</h3>
+      <button class="modal-close" id="closeClienteModal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="clienteId"/>
+      <div class="form-grid">
+        <div class="field-group full"><label>Nome completo *</label><input type="text" id="clienteNome" placeholder="Ex: Ana Carolina Silva" required/><span class="field-error" id="errClienteNome"></span></div>
+        <div class="field-group"><label>E-mail</label><input type="email" id="clienteEmail" placeholder="email@exemplo.com"/></div>
+        <div class="field-group"><label>Telefone *</label><input type="text" id="clienteTelefone" placeholder="(11) 91234-5678" required/><span class="field-error" id="errClienteTelefone"></span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelCliente">Cancelar</button>
+      <button class="btn btn-primary" id="saveCliente">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Delete -->
+<div class="modal-overlay" id="modalConfirmCliente" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header"><h3>Confirmar Exclusão</h3><button class="modal-close" id="closeConfirmCliente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body"><p id="confirmClienteMsg">Deseja realmente excluir este cliente?</p></div>
+    <div class="modal-footer"><button class="btn btn-secondary" id="cancelConfirmCliente">Cancelar</button><button class="btn btn-danger" id="confirmDeleteCliente">Excluir</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/db_api.js"></script>
+<script src="/static/utils.js"></script>
+<script src="/static/modal.js"></script>
+<script src="/static/clientes.js"></script>
+</body>
+</html>
